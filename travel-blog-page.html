@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="world travel blog, destinations, adventures, travel tips"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>Travel Blog Page</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "poppins", sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: #eee;
+      }
+      .container {
+        max-width: 1200px;
+        width: 100%;
+        padding: 10px 60px;
+        margin: auto;
+        background-color: white;
+        text-align: center;
+      }
+
+      header,
+      .navbar ul {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 10px;
+      }
+      .navbar li {
+        list-style-type: none;
+        padding: 20px;
+      }
+      .navbar a {
+        text-decoration: none;
+        background-color: #023c4b;
+        color: white;
+        padding: 10px 15px;
+        transition: background-color 0.5s ease;
+      }
+      .navbar a:hover {
+        background-color: #006881;
+      }
+
+      #destinations,
+      #travel-tips {
+        padding-top: 150px;
+        padding-bottom: 40px;
+        display: inline-block;
+      }
+
+      #hero,
+      #gallery {
+        background-color: #86abb4;
+        width: 100%;
+      }
+
+      #hero {
+        padding: 100px 20px;
+        min-height: 70vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #hero p {
+        line-height: 2.5;
+      }
+
+      #hero p:nth-last-of-type(1) {
+        margin-bottom: 50px;
+      }
+
+      .cta-btn {
+        text-decoration: none;
+        border: 1px solid #023c4b;
+        padding: 15px 25px;
+        color: #023c4b;
+        transition: background-color 0.5s ease, color 0.5s ease;
+      }
+
+      .cta-btn:hover {
+        background-color: #023c4b;
+        color: white;
+      }
+
+      h2 {
+        font-size: 3.2rem;
+      }
+
+      h3 {
+        font-size: 2.2rem;
+        margin: 20px auto;
+      }
+
+      span {
+        border-bottom: 1px solid #c5bebe;
+        padding: 0 150px;
+      }
+      .left-line {
+        position: relative;
+        left: -300px;
+        top: 50px;
+      }
+      .right-line {
+        position: relative;
+        left: 300px;
+        bottom: 70px;
+      }
+
+      .destination-articles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+        margin-bottom: 80px;
+      }
+
+      article a {
+        text-decoration: none;
+        color: black;
+      }
+      img {
+        width: 100%;
+        cursor: pointer;
+      }
+
+      figure {
+        transition: transform 0.5s ease;
+        height: 350px;
+      }
+
+      figure:hover {
+        transform: scale(1.05);
+      }
+
+      figcaption {
+        position: relative;
+        top: -200px;
+        color: #ffffff;
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      .more-destinations::before {
+        content: "🛫";
+        margin-right: 10px;
+        transition: transform 0.5s ease;
+      }
+
+      figure p {
+        background-color: rgba(255, 255, 255, 0.7);
+        position: relative;
+        top: -130px;
+        padding: 20px;
+      }
+
+      .sidenav {
+        background-color: #023c4b;
+        padding: 50px;
+        color: white;
+        position: fixed;
+        top: 0px;
+        right: 350px;
+        width: 0;
+        height: 100vh;
+        opacity: 0.95;
+        visibility: hidden;
+        transition: 0.8s;
+      }
+      .sidenav ul {
+        list-style-type: disc;
+        text-align: left;
+      }
+      .closebtn {
+        font-size: 40px;
+        position: relative;
+        top: -40px;
+        right: 200px;
+        cursor: pointer;
+        transition: transform 0.5s ease;
+      }
+      .openbtn {
+        position: absolute;
+        top: 45px;
+        right: 420px;
+        font-size: 30px;
+        cursor: pointer;
+        color: #023c4b;
+        transition: transform 0.5s ease;
+      }
+
+      :is(.openbtn, .closebtn):hover {
+        transform: translateY(-8px);
+      }
+      .gallery-images {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+        padding: 20px;
+        margin-bottom: 80px;
+      }
+      .gallery-images img {
+        transition: transform 0.5s ease;
+      }
+      .gallery-images img:hover {
+        transform: scale(1.05);
+      }
+      @media (max-width: 768px) {
+        .navbar ul {
+          flex-direction: column;
+        }
+        header {
+          flex-direction: column;
+        }
+        #sidenav {
+          width: 80%;
+          max-width: 400px;
+        }
+      }
+
+      @media print {
+        header,
+        nav,
+        .sidenav,
+        .openbtn {
+          display: none;
+        }
+        body {
+          background: white;
+          color: black;
+        }
+        section {
+          page-break-after: always;
+        }
+        img {
+          max-width: 100%;
+          height: auto;
+          page-break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>The Travel Guy</h1>
+        <nav class="navbar">
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section id="hero">
+        <h2>EXPLORE. DREAM. DISCOVER.</h2>
+        <p>
+          This is a world travel blog featuring destinations, new experienecs,
+          and hidden places around the globe.
+        </p>
+        <p>Please tag along!</p>
+        <a href="#" class="cta-btn">Start Exploring</a>
+      </section>
+
+      <section id="destinations">
+        <span class="left-line"></span>
+        <h3>Destinations</h3>
+        <span class="right-line"></span>
+
+        <div class="destination-articles">
+          <article class="first-article">
+            <a href="">
+              <figure>
+                <img src="japan.jpg" alt="JAPAN" />
+
+                <figcaption>JAPAN</figcaption>
+                <p>Explore Tokyo’s neon streets and Kyoto’s serene temples.</p>
+              </figure>
+            </a>
+          </article>
+
+          <article class="second-article">
+            <a href="">
+              <figure>
+                <img
+                  src="santorini.jpg"
+                  alt="Santorini cliffside houses with blue domes"
+                />
+
+                <figcaption>SANTORINI</figcaption>
+                <p>Stunning sunsets, whitewashed houses, and blue domes</p>
+              </figure>
+            </a>
+          </article>
+
+          <article class="third-article">
+            <a href="">
+              <figure>
+                <img src="egypt.jpg" alt="Pyramids in Egypt at sunset" />
+
+                <figcaption>EGYPT</figcaption>
+                <p>Uncover the mysteries of the pyramids and Nile River.</p>
+              </figure>
+            </a>
+          </article>
+
+          <article class="fourth-article">
+            <a href="">
+              <figure>
+                <img src="bali.jpg" alt="bali" />
+
+                <figcaption>BALI</figcaption>
+                <p>
+                  Adventure, waterfalls, and endless supply of good restaurants
+                  and massages.
+                </p>
+              </figure>
+            </a>
+          </article>
+        </div>
+
+        <a href="#" class="cta-btn more-destinations">More Destinations</a>
+      </section>
+
+      <section id="travel-tips">
+        <aside id="sidenav" class="sidenav">
+          <strong class="closebtn" aria-label="Close travel tips menu"
+            >&times;</strong
+          >
+
+          <h3>Travel Tips</h3>
+          <nav>
+            <ul>
+              <li>Pack light.</li>
+              <li>Stay hydrated.</li>
+              <li>Respect local culture.</li>
+            </ul>
+          </nav>
+        </aside>
+
+        <strong
+          class="openbtn"
+          aria-label="Open travel tips menu"
+          aria-expanded="true"
+          >&#9776;</strong
+        >
+      </section>
+
+      <section id="gallery">
+        <span class="left-line"></span>
+        <h3>Gallery</h3>
+        <span class="right-line"></span>
+
+        <div class="gallery-images">
+          <img src="glacier.jpg" alt="Glacier in Iceland" />
+
+          <img src="monkey.jpg" alt="Monkey sitting on a tree branch" />
+
+          <img src="trees.jpg" alt="trees" />
+
+          <img src="waterfall.jpg" alt="waterfall" />
+
+          <img src="island.jpg" alt="island" />
+
+          <img src="tigers-nest.jpg" alt="tigers-nest" />
+
+          <img src="pose.jpg" alt="pose" />
+        </div>
+      </section>
+      <footer>
+        <p>&copy; 2025 Gideb. Made with ❤️ by Gideb.</p>
+      </footer>
+    </main>
+    <script>
+      document
+        .getElementsByClassName("openbtn")[0]
+        .addEventListener("click", () => {
+          document.getElementById("sidenav").style.width = "500px";
+          document.getElementById("sidenav").style.visibility = "visible";
+        });
+
+      document
+        .getElementsByClassName("closebtn")[0]
+        .addEventListener("click", () => {
+          document.getElementById("sidenav").style.visibility = "hidden";
+          document.getElementById("sidenav").style.width = "0";
+        });
+    </script>
+  </body>
+</html>
